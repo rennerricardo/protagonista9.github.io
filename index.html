@@ -21,7 +21,7 @@
       margin: 0;
       min-height: 100vh;
       padding: 18px 14px 22px;
-      background: var(--blue-bg);
+      background: var(--pink-bg);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
     }
@@ -75,22 +75,19 @@
       box-shadow: 0 7px 22px rgba(87, 46, 61, .09);
     }
 
+    .project-card + .project-card {
+      margin-top: 20px;
+    }
+
     .project-heading { text-align: center; margin-bottom: 17px; }
     .eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 700; }
     h2 { margin: 0; font-size: clamp(18px, 3vw, 22px); line-height: 1.2; }
-
-    .project-description {
-      margin: 0 0 15px;
-      color: #494249;
-      font-size: 12px;
-      line-height: 1.6;
-    }
 
     .more-details-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin: 0 0 15px;
+      margin: 4px 0 15px;
       padding: 8px 13px;
       border: 1px solid #d0d0d0;
       border-radius: 8px;
@@ -145,7 +142,6 @@
       background: #fff3f6;
     }
 
-    /* Miniatura ilustrativa do sistema; pode ser trocada por uma captura de tela real. */
     .mini-window {
       width: 82%;
       min-height: 145px;
@@ -165,22 +161,6 @@
     .details { min-width: 0; }
     .feature-list { margin: 0 0 12px; padding-left: 17px; color: #494249; font-size: 12px; line-height: 1.65; }
     .tech-list { margin: 0 0 12px; color: #494249; font-size: 12px; line-height: 1.55; }
-
-    .link-field {
-      display: block;
-      width: 100%;
-      margin: 0 0 10px;
-      padding: 8px 10px;
-      overflow-wrap: anywhere;
-      border: 1px solid #e6dce0;
-      border-radius: 8px;
-      background: #fff8fa;
-      color: #858087;
-      font-size: 11px;
-      text-decoration: none;
-    }
-    .link-field.github { background: #e5e5e5; border-color: #d0d0d0; }
-    .link-label { display: block; margin: 0 0 5px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
 
     .actions {
       display: grid;
@@ -237,6 +217,7 @@
       <p class="subtitle">Confira meus projetos práticos de back-end e desenvolvimento web.</p>
     </header>
 
+    <!-- PROJETO 1: PEDIDOS PERSONALIZADOS -->
     <section class="project-card" aria-labelledby="project-title">
       <div class="project-heading">
         <p class="eyebrow">PROJETO EM DESTAQUE:</p>
@@ -267,41 +248,24 @@
           </ul>
 
           <span class="section-label">Tecnologias utilizadas:</span>
-          <p class="tech-list">JavaScript | HTML5 | CSS3 | Google Apps Script | Google Sheets API | Google Drive API </p>
+          <p class="tech-list">JavaScript | HTML5 | CSS3 | Google Apps Script | Google Sheets API | Google Drive API</p>
 
-          <!-- DESCRIÇÃO BREVE: substitua o texto abaixo pela descrição curta do seu sistema. -->
           <span class="section-label">SOBRE O PROJETO:</span>
-          <p class="tech-list">Painel de Controle e Automação para Negócios de Papelaria Personalizada
-            Sistema inteligente criado para organizar pedidos de topos de bolo e personalizados. 
-            Ele automatiza o controle de prazos de entrega, organiza os arquivos de cada cliente automaticamente na nuvem 
-            e evita que qualquer pedido passe do prazo, dando total controle e profissionalismo para a produção.
+          <p class="tech-list">
+            Painel de Controle e Automação para Negócios de Papelaria Personalizada.
+            Sistema inteligente criado para organizar pedidos de topos de bolo e personalizados, automatizando prazos de entrega e organizando arquivos na nuvem.
           </p>
 
-          <button class="more-details-button" type="button"
-            aria-expanded="false" aria-controls="detailed-description" id="more-details-button">
+          <button class="more-details-button" type="button" aria-expanded="false">
             Mais detalhes
           </button>
 
-          <!-- DESCRIÇÃO DETALHADA: substitua o texto abaixo pela explicação completa do projeto. -->
-          <div class="detailed-description" id="detailed-description" hidden>
-            Sistema de Gestão e Automação para Papelaria e Brindes Personalizados
-            O Problema:
-
-            Gerenciar pedidos de papelaria criativa (como topos de bolo, lembrancinhas e itens de festa) no papel ou de forma manual gera muita dor de cabeça: prazos apertados, risco de esquecer detalhes passados pelo cliente no WhatsApp e bagunça na hora de achar os arquivos e fotos para impressão.
-
-            A Solução:
-
-            Desenvolvi um sistema web sob medida para centralizar todo o fluxo de trabalho de um negócio de personalizados. Com ele, o processo funciona de forma organizada e automatizada:
-
-            - Organização Automática: Assim que um pedido entra, o sistema cria pastas separadas na nuvem para cada cliente, salvando as referências e arquivos de forma organizada, sem risco de perder nada.
-
-            - Controle Inteligente de Prazos: O sistema calcula e avisa os prazos de produção com base na data da festa do cliente, ajudando a cumprir todas as entregas sem correria de última hora.
-
-            - Central de Pedidos Prática: Reúne todas as informações importantes em um só lugar (nome, tema, data da festa, observações e arquivos), agilizando a hora de produzir.
-
-            O Benefício para o Seu Negócio:
-
-            Menos tempo perdido procurando arquivos ou calculando prazos na ponta do lápis, e mais tempo focado na criação e nas vendas, passando muito mais profissionalismo para os seus clientes.
+          <div class="detailed-description" hidden>
+            <strong>Sistema de Gestão e Automação para Papelaria e Brindes Personalizados</strong><br><br>
+            <strong>O Problema:</strong><br>
+            Gerenciar pedidos de papelaria criativa (como topos de bolo, lembrancinhas e itens de festa) no papel ou de forma manual gera prazos apertados, risco de esquecer detalhes passados pelo cliente no WhatsApp e bagunça na hora de achar arquivos para impressão.<br><br>
+            <strong>A Solução:</strong><br>
+            Desenvolvi um sistema web sob medida para centralizar todo o fluxo de trabalho de um negócio de personalizados, com organização automática de pastas na nuvem, cálculo de prazos de produção e central de pedidos prática.
           </div>
         </div>
       </div>
@@ -312,18 +276,77 @@
       </div>
     </section>
 
+    <!-- PROJETO 2: LANDING PAGE DE ALTA CONVERSÃO -->
+    <section class="project-card" aria-labelledby="project-title-clinica">
+      <div class="project-heading">
+        <p class="eyebrow">FRONT-END &amp; CONVERSÃO:</p>
+        <h2 id="project-title-clinica">Landing Page — Clínica Odontológica</h2>
+      </div>
+
+      <div class="project-content">
+        <div>
+          <div class="preview" style="background: #f0fdfa; border-color: #ccfbf1;" role="img" aria-label="Prévia ilustrativa da landing page Clínica Sorriso Prime">
+            <div class="mini-window" aria-hidden="true">
+              <p class="mini-title" style="color: #0f766e;">Sorriso Prime</p>
+              <div style="font-size: 6px; text-align: center; margin-bottom: 6px; color: #475569;">Implantes e Estética Dental</div>
+              <div class="mini-line" style="background: #ccfbf1; border-color: #99f6e4;"></div>
+              <div class="mini-line short"></div>
+              <div class="mini-line"></div>
+              <div class="mini-button" style="background: #25d366;">AGENDAR NO WHATSAPP</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="details">
+          <span class="section-label">Destaques técnicos:</span>
+          <ul class="feature-list">
+            <li>Layout responsivo (Mobile-First) focado em tráfego pago</li>
+            <li>Arquitetura sem dependências externas (carregamento instantâneo)</li>
+            <li>Variáveis CSS para fácil personalização de identidade visual</li>
+            <li>Integração direta com API do WhatsApp e FAQ nativo</li>
+          </ul>
+
+          <span class="section-label">Tecnologias utilizadas:</span>
+          <p class="tech-list">HTML5 Semântico | CSS3 (Grid / Flexbox / Variáveis) | SEO Básico</p>
+
+          <span class="section-label">SOBRE O PROJETO:</span>
+          <p class="tech-list">
+            Página de captura de alta conversão desenvolvida para clínicas de saúde e estética,
+            projetada para transformar visitantes de anúncios em agendamentos diretos pelo WhatsApp.
+          </p>
+
+          <button class="more-details-button" type="button" aria-expanded="false">
+            Mais detalhes
+          </button>
+
+          <div class="detailed-description" hidden>
+            <strong>Estrutura Focada em Performance e Conversão</strong><br><br>
+            <strong>O Objetivo:</strong><br>
+            Criar uma página leve e persuasiva para campanhas de anúncios, eliminando menus de distração e guiando o visitante diretamente para o contato.<br><br>
+            <strong>Soluções Aplicadas:</strong><br>
+            Construída com HTML5 e CSS3 puro, acordeão de FAQ nativo com <code>&lt;details&gt;</code>, variáveis CSS em <code>:root</code> e espaços prontos para Pixel/GTM.
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="https://rennerricardo.github.io/modelo-landing-page-conversao/" target="_blank" rel="noopener noreferrer">VISITAR PROJETO AO VIVO</a>
+        <a class="button" href="https://github.com/rennerricardo/modelo-landing-page-conversao" target="_blank" rel="noopener noreferrer">VER CÓDIGO NO GITHUB</a>
+      </div>
+    </section>
+
     <footer>Amostra do código-fonte em HTML/CSS disponível para análise.</footer>
   </main>
 
   <script>
-    const moreDetailsButton = document.getElementById('more-details-button');
-    const detailedDescription = document.getElementById('detailed-description');
-
-    moreDetailsButton.addEventListener('click', () => {
-      const isExpanded = moreDetailsButton.getAttribute('aria-expanded') === 'true';
-      moreDetailsButton.setAttribute('aria-expanded', String(!isExpanded));
-      detailedDescription.hidden = isExpanded;
-      moreDetailsButton.textContent = isExpanded ? 'Mais detalhes' : 'Mostrar menos';
+    document.querySelectorAll('.more-details-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const description = button.nextElementSibling;
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!isExpanded));
+        description.hidden = isExpanded;
+        button.textContent = isExpanded ? 'Mais detalhes' : 'Mostrar menos';
+      });
     });
   </script>
 </body>
