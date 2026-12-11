@@ -3,339 +3,516 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de projetos de back-end e desenvolvimento web.">
-  <title>Portfólio de Projetos | Desenvolvedor Back-End</title>
+  <meta name="description" content="Desenvolvimento de Landing Pages rápidas, mobile-first e focadas em conversão para agências de marketing. Entrega média em 3 a 4 dias úteis.">
+  <title>Renner Ricardo | Landing Pages de Alta Conversão</title>
   <style>
     :root {
-      --pink-bg: #fff4f6;
-      --pink-border: #f2dfe5;
-      --green: #2ac56b;
-      --green-dark: #20ad5b;
-      --text: #171316;
-      --muted: #666066;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-body: #475569;
+      --text-muted: #64748b;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 18px 14px 22px;
-      background: var(--pink-bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
+      padding: 32px 16px 48px;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     .page {
-      width: min(100%, 700px);
+      width: min(100%, 920px);
       margin: 0 auto;
     }
 
-    .developer-tag {
-      width: fit-content;
-      max-width: 100%;
-      margin: 0 auto 22px;
-      padding: 7px 13px;
+    /* TOPO / IDENTIFICAÇÃO */
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
-      border: 1px solid #eadfe2;
-      border-radius: 9px;
-      background: rgba(255,255,255,.88);
-      box-shadow: 0 2px 8px rgba(66, 34, 45, .07);
-      font-size: 11px;
-      text-align: center;
+      margin-bottom: 22px;
     }
 
-    .developer-tag .person-icon { font-size: 14px; }
-    .developer-tag strong { font-size: 10px; letter-spacing: .2px; }
+    .developer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      color: var(--text-body);
+    }
 
-    header { text-align: center; margin-bottom: 17px; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .developer-tag strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* HERO / PROPOSTA DE VALOR */
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 4vw, 31px);
-      line-height: 1.1;
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4.5vw, 38px);
+      line-height: 1.15;
       font-weight: 800;
+      letter-spacing: -0.025em;
     }
 
     .subtitle {
+      margin: 0 0 20px;
+      color: var(--text-body);
+      font-size: clamp(14px, 2vw, 16px);
+    }
+
+    .sla-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sla-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .sla-badge.highlight {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .sla-note {
       margin: 0;
-      color: #353035;
-      font-size: 13px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
+    /* CARD DE PROJETO */
     .project-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 8px 0 0;
+      font-size: clamp(20px, 3vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .project-content {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* MOLDURA PARA IMAGEM REAL */
+    .preview-frame {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      background: #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .browser-bar span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .preview-media {
+      aspect-ratio: 16 / 10;
       width: 100%;
-      padding: 17px 18px 16px;
-      border: 1px solid var(--pink-border);
-      border-radius: 16px;
-      background: #fff;
-      box-shadow: 0 7px 22px rgba(87, 46, 61, .09);
+      background: var(--surface-subtle);
+      overflow: hidden;
     }
 
-    .project-card + .project-card {
-      margin-top: 20px;
+    .preview-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
     }
 
-    .project-heading { text-align: center; margin-bottom: 17px; }
-    .eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 700; }
-    h2 { margin: 0; font-size: clamp(18px, 3vw, 22px); line-height: 1.2; }
+    /* DETALHES TÉCNICOS */
+    .section-label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .summary-text {
+      margin: 0 0 18px;
+      color: var(--text-body);
+      font-size: 14px;
+    }
+
+    .feature-list {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: var(--text-body);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .feature-list li + li {
+      margin-top: 4px;
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tech-badges li {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+    }
 
     .more-details-button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin: 4px 0 15px;
-      padding: 8px 13px;
-      border: 1px solid #d0d0d0;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: #f2f2f2;
-      color: #333;
-      font-size: 11px;
-      font-weight: 700;
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background .18s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .more-details-button:hover { background: #e5e5e5; }
-    .more-details-button:focus-visible { outline: 3px solid #777; outline-offset: 2px; }
+    .more-details-button:hover {
+      background: var(--surface-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .more-details-button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
 
     .detailed-description {
-      margin: 0 0 16px;
-      padding: 12px 13px;
-      border: 1px solid #e1e1e1;
-      border-radius: 9px;
-      background: #f7f7f7;
-      color: #494249;
-      font-size: 12px;
-      line-height: 1.65;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      color: var(--text-body);
+      font-size: 13px;
+      line-height: 1.6;
     }
 
-    .detailed-description[hidden] { display: none; }
-
-    .project-content {
-      display: grid;
-      grid-template-columns: minmax(155px, .9fr) minmax(0, 1.4fr);
-      gap: 18px;
-      align-items: start;
+    .detailed-description[hidden] {
+      display: none;
     }
 
-    .section-label {
-      display: block;
-      margin: 0 0 7px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .15px;
-    }
-
-    .preview {
-      min-height: 168px;
-      padding: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 1px solid #eadde1;
-      border-radius: 10px;
-      background: #fff3f6;
-    }
-
-    .mini-window {
-      width: 82%;
-      min-height: 145px;
-      padding: 10px 9px;
-      border: 1px solid #e4dadd;
-      border-radius: 4px;
-      background: #fff;
-      box-shadow: 0 2px 7px rgba(0,0,0,.08);
-      font-size: 7px;
-      color: #5e565b;
-    }
-    .mini-title { margin: 0 0 8px; text-align: center; font-weight: 700; color: #443a40; font-size: 8px; }
-    .mini-line { height: 7px; margin: 5px 0; border: 1px solid #e6dfe2; border-radius: 2px; background: #faf8f9; }
-    .mini-line.short { width: 62%; }
-    .mini-button { margin-top: 11px; padding: 5px 3px; border-radius: 3px; background: var(--green); color: white; text-align: center; font-size: 6px; font-weight: bold; }
-
-    .details { min-width: 0; }
-    .feature-list { margin: 0 0 12px; padding-left: 17px; color: #494249; font-size: 12px; line-height: 1.65; }
-    .tech-list { margin: 0 0 12px; color: #494249; font-size: 12px; line-height: 1.55; }
-
+    /* AÇÕES */
     .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-top: 15px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     .button {
-      min-height: 42px;
-      padding: 11px 12px;
-      display: flex;
+      flex: 1 1 200px;
+      min-height: 44px;
+      padding: 11px 18px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      background: var(--green);
-      box-shadow: 0 3px 7px rgba(32, 173, 91, .17);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      text-align: center;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
       text-decoration: none;
-      transition: background .18s ease, transform .18s ease;
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
     }
-    .button:hover { background: var(--green-dark); transform: translateY(-1px); }
-    .button:focus-visible { outline: 3px solid #177c40; outline-offset: 3px; }
 
-    footer { margin-top: 13px; text-align: right; color: #51494f; font-size: 10px; }
+    .button-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
 
-    @media (max-width: 540px) {
-      body { padding: 14px 11px 20px; }
-      .developer-tag { margin-bottom: 19px; padding: 7px 9px; font-size: 10px; }
-      header { margin-bottom: 15px; }
-      .project-card { padding: 16px 13px 13px; }
-      .project-content { grid-template-columns: 1fr; gap: 15px; }
-      .preview { min-height: 190px; }
-      .mini-window { width: min(75%, 250px); min-height: 160px; }
-      .feature-list, .tech-list { font-size: 13px; }
-      .actions { grid-template-columns: 1fr; gap: 9px; }
-      .button { min-height: 44px; font-size: 12px; }
-      footer { text-align: center; line-height: 1.5; }
+    .button-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .button-secondary {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+    }
+
+    .button-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* CTA PARA AGÊNCIAS */
+    .agency-cta {
+      margin-top: 32px;
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .agency-cta h2 {
+      margin: 0 0 8px;
+      font-size: clamp(19px, 3vw, 24px);
+    }
+
+    .agency-cta p {
+      margin: 0 auto 20px;
+      max-width: 560px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .button-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .button-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .project-card {
+        padding: 20px 16px;
+      }
+      .project-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .preview-frame {
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
   <main class="page">
-    <div class="developer-tag">
-      <span class="person-icon" aria-hidden="true">♟</span>
-      <span><strong>RENNER RICARDO</strong> | Back-End (PHP, SQL) | Técnico em Desenvolvimento de Sistemas</span>
+    <div class="top-bar">
+      <div class="developer-tag">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>RENNER RICARDO</strong> • Landing Pages de Alta Conversão para Agências</span>
+      </div>
     </div>
 
     <header>
-      <h1>PORTFÓLIO DE PROJETOS</h1>
-      <p class="subtitle">Confira meus projetos práticos de back-end e desenvolvimento web.</p>
+      <h1>Landing Pages rápidas e leves para campanhas que precisam converter</h1>
+      <p class="subtitle">Desenvolvimento mobile-first, sem dependências pesadas e pronto para rastreamento — estruturado para agências de marketing entregarem com previsibilidade.</p>
+      <div class="sla-strip">
+        <span class="sla-badge highlight">Entrega média: 3 a 4 dias úteis</span>
+        <span class="sla-badge">Mobile-First &amp; Alta Performance</span>
+        <span class="sla-badge">Pronta para Pixel &amp; GTM</span>
+      </div>
+      <p class="sla-note">Prazo contado a partir do recebimento do briefing, copy e materiais aprovados.</p>
     </header>
 
-    <!-- PROJETO 1: PEDIDOS PERSONALIZADOS -->
-    <section class="project-card" aria-labelledby="project-title">
-      <div class="project-heading">
-        <p class="eyebrow">PROJETO EM DESTAQUE:</p>
-        <h2 id="project-title">Sistema de Pedidos Personalizados</h2>
+    <!-- CASE PRINCIPAL: LANDING PAGE DE CONVERSÃO -->
+    <article class="project-card" aria-labelledby="project-title-clinica">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Case em Destaque • Tráfego Pago</span>
+          <h2 id="project-title-clinica">Landing Page — Clínica Odontológica</h2>
+        </div>
       </div>
 
       <div class="project-content">
-        <div>
-          <div class="preview" role="img" aria-label="Prévia ilustrativa de um formulário de pedidos personalizados">
-            <div class="mini-window" aria-hidden="true">
-              <p class="mini-title">Pedido de Topper</p>
-              <div>Nome para o pedido</div><div class="mini-line"></div>
-              <div>Nome no topper</div><div class="mini-line"></div>
-              <div>Idade</div><div class="mini-line short"></div>
-              <div>Data de entrega</div><div class="mini-line"></div>
-              <div class="mini-button">ENVIAR PEDIDO</div>
-            </div>
+        <div class="preview-frame">
+          <div class="browser-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-media">
+            <img
+              src="assets/preview-clinica.webp"
+              alt="Captura de tela da Landing Page da Clínica Odontológica Sorriso Prime"
+              width="800"
+              height="500"
+              loading="eager"
+            >
           </div>
         </div>
 
         <div class="details">
-          <span class="section-label">Funcionalidades back-end:</span>
-          <ul class="feature-list">
-            <li>Validação em PHP</li>
-            <li>Upload de arquivos</li>
-            <li>Lógica de envio de dados</li>
-            <li>Integração via API WhatsApp</li>
-          </ul>
-
-          <span class="section-label">Tecnologias utilizadas:</span>
-          <p class="tech-list">JavaScript | HTML5 | CSS3 | Google Apps Script | Google Sheets API | Google Drive API</p>
-
-          <span class="section-label">SOBRE O PROJETO:</span>
-          <p class="tech-list">
-            Painel de Controle e Automação para Negócios de Papelaria Personalizada.
-            Sistema inteligente criado para organizar pedidos de topos de bolo e personalizados, automatizando prazos de entrega e organizando arquivos na nuvem.
+          <p class="summary-text">
+            Página de captura projetada para campanhas de anúncios pagos, eliminando menus de distração e conduzindo o visitante direto para o agendamento no WhatsApp.
           </p>
 
-          <button class="more-details-button" type="button" aria-expanded="false">
-            Mais detalhes
-          </button>
-
-          <div class="detailed-description" hidden>
-            <strong>Sistema de Gestão e Automação para Papelaria e Brindes Personalizados</strong><br><br>
-            <strong>O Problema:</strong><br>
-            Gerenciar pedidos de papelaria criativa (como topos de bolo, lembrancinhas e itens de festa) no papel ou de forma manual gera prazos apertados, risco de esquecer detalhes passados pelo cliente no WhatsApp e bagunça na hora de achar arquivos para impressão.<br><br>
-            <strong>A Solução:</strong><br>
-            Desenvolvi um sistema web sob medida para centralizar todo o fluxo de trabalho de um negócio de personalizados, com organização automática de pastas na nuvem, cálculo de prazos de produção e central de pedidos prática.
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a class="button" href="https://rennerricardo.github.io/pedidos-topper/" target="_blank" rel="noopener noreferrer">VISITAR PROJETO AO VIVO</a>
-        <a class="button" href="https://github.com/rennerricardo/pedidos-topper" target="_blank" rel="noopener noreferrer">VER CÓDIGO NO GITHUB</a>
-      </div>
-    </section>
-
-    <!-- PROJETO 2: LANDING PAGE DE ALTA CONVERSÃO -->
-    <section class="project-card" aria-labelledby="project-title-clinica">
-      <div class="project-heading">
-        <p class="eyebrow">FRONT-END &amp; CONVERSÃO:</p>
-        <h2 id="project-title-clinica">Landing Page — Clínica Odontológica</h2>
-      </div>
-
-      <div class="project-content">
-        <div>
-          <div class="preview" style="background: #f0fdfa; border-color: #ccfbf1;" role="img" aria-label="Prévia ilustrativa da landing page Clínica Sorriso Prime">
-            <div class="mini-window" aria-hidden="true">
-              <p class="mini-title" style="color: #0f766e;">Sorriso Prime</p>
-              <div style="font-size: 6px; text-align: center; margin-bottom: 6px; color: #475569;">Implantes e Estética Dental</div>
-              <div class="mini-line" style="background: #ccfbf1; border-color: #99f6e4;"></div>
-              <div class="mini-line short"></div>
-              <div class="mini-line"></div>
-              <div class="mini-button" style="background: #25d366;">AGENDAR NO WHATSAPP</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="details">
-          <span class="section-label">Destaques técnicos:</span>
+          <span class="section-label">Destaques para campanhas e agências</span>
           <ul class="feature-list">
             <li>Layout responsivo (Mobile-First) focado em tráfego pago</li>
-            <li>Arquitetura sem dependências externas (carregamento instantâneo)</li>
-            <li>Variáveis CSS para fácil personalização de identidade visual</li>
-            <li>Integração direta com API do WhatsApp e FAQ nativo</li>
+            <li>Arquitetura sem dependências externas para carregamento rápido</li>
+            <li>Variáveis CSS em <code>:root</code> para adaptação ágil de cores e identidade</li>
+            <li>Estrutura preparada para Pixel/GTM, FAQ nativo (<code>&lt;details&gt;</code>) e WhatsApp</li>
           </ul>
 
-          <span class="section-label">Tecnologias utilizadas:</span>
-          <p class="tech-list">HTML5 Semântico | CSS3 (Grid / Flexbox / Variáveis) | SEO Básico</p>
-
-          <span class="section-label">SOBRE O PROJETO:</span>
-          <p class="tech-list">
-            Página de captura de alta conversão desenvolvida para clínicas de saúde e estética,
-            projetada para transformar visitantes de anúncios em agendamentos diretos pelo WhatsApp.
-          </p>
+          <span class="section-label">Tecnologias utilizadas</span>
+          <ul class="tech-badges">
+            <li>HTML5 Semântico</li>
+            <li>CSS3 (Grid / Flexbox / Variáveis)</li>
+            <li>JavaScript Vanilla</li>
+            <li>SEO Básico</li>
+          </ul>
 
           <button class="more-details-button" type="button" aria-expanded="false">
             Mais detalhes
           </button>
 
           <div class="detailed-description" hidden>
-            <strong>Estrutura Focada em Performance e Conversão</strong><br><br>
-            <strong>O Objetivo:</strong><br>
-            Criar uma página leve e persuasiva para campanhas de anúncios, eliminando menus de distração e guiando o visitante diretamente para o contato.<br><br>
-            <strong>Soluções Aplicadas:</strong><br>
-            Construída com HTML5 e CSS3 puro, acordeão de FAQ nativo com <code>&lt;details&gt;</code>, variáveis CSS em <code>:root</code> e espaços prontos para Pixel/GTM.
+            <strong>Objetivo:</strong> Entregar uma página leve e persuasiva para campanhas de aquisição, reduzindo o atrito entre o clique no anúncio e o início da conversa comercial.<br><br>
+            <strong>Solução aplicada:</strong> Código limpo e modular sem peso de construtores visuais, facilitando manutenção, ajustes de identidade e rastreamento de eventos.
           </div>
         </div>
       </div>
 
       <div class="actions">
-        <a class="button" href="https://rennerricardo.github.io/modelo-landing-page-conversao/" target="_blank" rel="noopener noreferrer">VISITAR PROJETO AO VIVO</a>
-        <a class="button" href="https://github.com/rennerricardo/modelo-landing-page-conversao" target="_blank" rel="noopener noreferrer">VER CÓDIGO NO GITHUB</a>
+        <a class="button button-primary" href="https://rennerricardo.github.io/modelo-landing-page-conversao/" target="_blank" rel="noopener noreferrer">Visitar Projeto ao Vivo</a>
+        <a class="button button-secondary" href="https://github.com/rennerricardo/modelo-landing-page-conversao" target="_blank" rel="noopener noreferrer">Ver Código no GitHub</a>
       </div>
+    </article>
+
+    <!-- CHAMADA DIRETA PARA AGÊNCIAS -->
+    <section class="agency-cta" aria-label="Contato para agências">
+      <h2>Tem demanda de Landing Page para seus clientes?</h2>
+      <p>Entrega média de 3 a 4 dias úteis após o envio do briefing e materiais, com código leve, responsivo e pronto para tráfego.</p>
+      <a class="button-cta" href="https://wa.me/5581999999999?text=Ol%C3%A1%20Renner%2C%20vi%20seu%20portf%C3%B3lio%20de%20Landing%20Pages%20e%20gostaria%20de%20alinhar%20uma%20demanda." target="_blank" rel="noopener noreferrer">
+        Falar no WhatsApp
+      </a>
     </section>
 
-    <footer>Amostra do código-fonte em HTML/CSS disponível para análise.</footer>
+    <footer>Código-fonte disponível no GitHub para análise • Renner Ricardo</footer>
   </main>
 
   <script>
@@ -345,7 +522,7 @@
         const isExpanded = button.getAttribute('aria-expanded') === 'true';
         button.setAttribute('aria-expanded', String(!isExpanded));
         description.hidden = isExpanded;
-        button.textContent = isExpanded ? 'Mais detalhes' : 'Mostrar menos';
+        button.textContent = isExpanded ? 'Mais detalhes' : 'Ocultar detalhes';
       });
     });
   </script>
